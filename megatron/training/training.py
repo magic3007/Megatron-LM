@@ -685,6 +685,10 @@ def pretrain(
     args = get_args()
     timers = get_timers()
 
+    # Handle case where --save None is passed as string "None"
+    if args.save and args.save.lower() in ('none', 'null'):
+        args.save = None
+
     if args.log_progress:
         append_to_progress_log("Starting job")
 
