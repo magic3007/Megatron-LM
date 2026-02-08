@@ -1336,7 +1336,12 @@ if HAVE_TE and is_te_min_version("1.9.0.dev0"):
                 _is_first_microbatch = (
                     None if self.disable_parameter_transpose_cache else self.is_first_microbatch
                 )
-            out = super().forward(x, m_splits, is_first_microbatch=_is_first_microbatch)
+            out = super().forward(
+                x,
+                m_splits,
+                is_first_microbatch=_is_first_microbatch,
+                is_device_initialized=self.config.moe_use_device_initiated_grouped_gemm,
+            )
             if not self.config.moe_enable_echo:
                 # For echo experts, the fp8 weights should be updated in each microbatch.
                 # TODO: FP8 expert dispatch and FP8 primary weights support for echo, which will remove this constraint.
